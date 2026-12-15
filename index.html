@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediAlerta Web - Asistente de Medicación</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <header>
+            <div>
+                <h1>💊 MediAlerta</h1>
+                <small id="estadoPermiso" class="subtitulo-permiso">Verificando notificaciones de escritorio...</small>
+            </div>
+            <div class="header-derecha">
+                <button id="btnPermiso" class="btn-permiso oculto">🔔 Activar alertas sobre otras pantallas</button>
+                <p id="relojActual" class="reloj">00:00:00</p>
+            </div>
+        </header>
+
+        <!-- Formulario con opciones desplegables -->
+        <section class="tarjeta">
+            <h2>Agregar Medicamento</h2>
+            <form id="formMedicamento" class="formulario">
+                <input type="text" id="nombreMed" placeholder="Ej: Ibuprofeno 600mg" required>
+
+                <select id="frecuenciaHoras" required>
+                    <option value="" disabled selected>Frecuencia...</option>
+                    <option value="4">Cada 4 horas</option>
+                    <option value="6">Cada 6 horas</option>
+                    <option value="8">Cada 8 horas</option>
+                    <option value="12">Cada 12 horas</option>
+                    <option value="24">Cada 24 horas (1 vez al día)</option>
+                </select>
+
+                <select id="duracionDias" required>
+                    <option value="" disabled selected>Duración...</option>
+                    <option value="3">Por 3 días</option>
+                    <option value="5">Por 5 días</option>
+                    <option value="7">Por 1 semana (7 días)</option>
+                    <option value="14">Por 2 semanas (14 días)</option>
+                    <option value="30">Por 1 mes (30 días)</option>
+                </select>
+
+                <button type="submit" class="btn-agregar">+ Programar Alarma</button>
+            </form>
+            <p id="lblEstado" class="estado">Listo para programar tus medicamentos.</p>
+        </section>
+
+        <!-- Tabla de medicamentos activos -->
+        <section class="tarjeta">
+            <h2>Tratamientos Activos</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medicamento</th>
+                        <th>Frecuencia</th>
+                        <th>Duración</th>
+                        <th>Tomas Restantes</th>
+                        <th>Próxima Toma</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaMedicamentos"></tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- VENTANA EMERGENTE DE ALARMA EN PRIMER PLANO -->
+    <div id="modalAlarma" class="modal-fondo oculto">
+        <div class="modal-caja">
+            <h2>⏰ ¡HORA DE TU MEDICACIÓN!</h2>
+            <div class="med-destacado" id="txtNombreMedicamento">Medicamento</div>
+            <div class="modal-botones">
+                <button id="btnConfirmar" class="btn-confirmar">✅ YA LA TOMÉ</button>
+                <button id="btnPosponer" class="btn-posponer">⏳ POSPONER 5 MIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

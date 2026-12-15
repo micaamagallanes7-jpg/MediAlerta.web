@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 20px;
+    color: #0f172a;
+}
+
+.contenedor {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.subtitulo-permiso {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.header-derecha {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-permiso {
+    background: #f59e0b;
+    color: #0f172a;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+}
+
+.reloj {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #38bdf8;
+    margin: 0;
+}
+
+.tarjeta {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.tarjeta h2 {
+    margin-top: 0;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr auto;
+    gap: 10px;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: white;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: transform 0.1s, opacity 0.15s;
+}
+
+button:hover {
+    opacity: 0.92;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.btn-agregar {
+    background: #2563eb;
+    color: white;
+    padding: 10px 18px;
+}
+
+.estado {
+    margin-top: 12px;
+    margin-bottom: 0;
+    font-weight: 500;
+    color: #475569;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #f8fafc;
+}
+
+.btn-eliminar {
+    background: #ef4444;
+    color: white;
+    padding: 6px 12px;
+}
+
+/* MODAL DE ALARMA EN PRIMER PLANO (Equivalente a Topmost="True") */
+.modal-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.modal-caja {
+    background: #fef2f2;
+    border: 4px solid #dc2626;
+    border-radius: 16px;
+    padding: 30px;
+    width: 90%;
+    max-width: 540px;
+    text-align: center;
+    box-shadow: 0 25px 35px rgba(0, 0, 0, 0.45);
+    animation: pulsoAlerta 1s infinite alternate;
+}
+
+@keyframes pulsoAlerta {
+    from { transform: scale(1); }
+    to { transform: scale(1.02); }
+}
+
+.modal-caja h2 {
+    color: #dc2626;
+    margin-top: 0;
+    font-size: 1.6rem;
+}
+
+.med-destacado {
+    background: white;
+    border: 2px solid #fecaca;
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 1.9rem;
+    font-weight: bold;
+    color: #0f172a;
+    margin: 20px 0;
+}
+
+.modal-botones {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-confirmar {
+    background: #16a34a;
+    color: white;
+    padding: 15px 25px;
+    font-size: 1.05rem;
+}
+
+.btn-posponer {
+    background: #ea580c;
+    color: white;
+    padding: 15px 25px;
+    font-size: 1.05rem;
+}
+
+@media (max-width: 768px) {
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+    .modal-botones {
+        flex-direction: column;
+    }
+}
